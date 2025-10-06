@@ -6,9 +6,10 @@ Prepare installer (example for 910B)
 
 ```bash
 cd installers
-wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN%208.2.RC2/Ascend-cann-toolkit_8.2.RC2_linux-x86_64.run
-wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN%208.2.RC2/Ascend-cann-kernels-910b_8.2.RC2_linux-x86_64.run
-wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN%208.2.RC2/Ascend-cann-nnal_8.2.RC2_linux-x86_64.run
+ARCH="x86_64"
+wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/Milan-ASL/Milan-ASL%20V100R001C23B800TP004/Ascend-cann-toolkit_8.3.RC1.alpha002_linux-${ARCH}.run
+wget --quiet --header="Referer: https://www.hiascend.com/" https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/Milan-ASL/Milan-ASL%20V100R001C23B800TP004/Ascend-cann-kernels-910b_8.3.RC1.alpha002_linux-${ARCH}.run
+wget --quiet --header="Referer: https://www.hiascend.com/" https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/Milan-ASL/Milan-ASL%20V100R001C23B800TP004/Ascend-cann-nnal_8.3.RC1.alpha002_linux-${ARCH}.run
 # could also download during docker build, but too big, better download manually
 ```
 
@@ -20,7 +21,7 @@ Then build image:
 
 ```bash
 # under top dir
-sudo docker build . -t torch_npu_cann:8.2.RC2 \
+sudo docker build . -t torch_npu_cann:8.3.RC1.alpha002 \
      -f dockerfiles.x86/dockerfile.torch_npu_cann
 ```
 
