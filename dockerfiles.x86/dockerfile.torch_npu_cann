@@ -50,8 +50,8 @@ RUN chmod +x ~/Ascend-cann-communitysdk.run && \
 # Note: Set environment variables for PyPTO (see cmake/config.cmake)
 RUN \
     ASCEND_3RD_LIB_PATH="/usr/local/Ascend/community-sdk/latest/opensdk/opensdk/" && \
-    echo "source ${ASCEND_3RD_LIB_PATH}" >> /etc/profile && \
-    echo "source ${ASCEND_3RD_LIB_PATH}" >> ~/.bashrc
+    echo "export ASCEND_3RD_LIB_PATH=${ASCEND_3RD_LIB_PATH}" >> /etc/profile && \
+    echo "export ASCEND_3RD_LIB_PATH=${ASCEND_3RD_LIB_PATH}" >> ~/.bashrc
 
 
 # download torch and torch_npu installers
