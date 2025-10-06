@@ -27,16 +27,32 @@ RUN . $CONDA_HOME/bin/activate \
 # CANN installers
 WORKDIR /installers/cann/
 
-COPY ./installers/Ascend-cann-toolkit_8.2.RC2_linux-x86_64.run /installers/cann/
-COPY ./installers/Ascend-cann-kernels-910b_8.2.RC2_linux-x86_64.run /installers/cann/
+COPY ./installers/Ascend-cann-toolkit_8.3.RC1.alpha002_linux-x86_64.run /installers/cann/
+COPY ./installers/Ascend-cann-kernels-910b_8.3.RC1.alpha002_linux-x86_64.run /installers/cann/
 RUN . $CONDA_HOME/bin/activate \
-    && bash ./Ascend-cann-toolkit_8.2.RC2_linux-x86_64.run --install --quiet \
-    && bash ./Ascend-cann-kernels-910b_8.2.RC2_linux-x86_64.run --install --quiet
+    && bash ./Ascend-cann-toolkit_8.3.RC1.alpha002_linux-x86_64.run --install --quiet \
+    && bash ./Ascend-cann-kernels-910b_8.3.RC1.alpha002_linux-x86_64.run --install --quiet
 
-COPY ./installers/Ascend-cann-nnal_8.2.RC2_linux-x86_64.run /installers/cann/
+COPY ./installers/Ascend-cann-nnal_8.3.RC1.alpha002_linux-x86_64.run /installers/cann/
 RUN . $CONDA_HOME/bin/activate \
     && . /usr/local/Ascend/ascend-toolkit/set_env.sh \
-    && bash ./Ascend-cann-nnal_8.2.RC2_linux-x86_64.run --install --quiet
+    && bash ./Ascend-cann-nnal_8.3.RC1.alpha002_linux-x86_64.run --install --quiet
+
+RUN wget --quiet --header="Referer: https://www.hiascend.com/" \
+    https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/Milan-ASL/Milan-ASL%20V100R001C23B800TP004/Ascend-cann-communitysdk_8.3.RC1.alpha002_linux-x86_64.run \
+    -O ~/Ascend-cann-communitysdk.run
+
+# Note: Install CANN Community SDK (gtest/C++ Json) Package
+RUN chmod +x ~/Ascend-cann-communitysdk.run && \
+    ~/Ascend-cann-communitysdk.run --quiet --full --install-path=/usr/local/Ascend/community-sdk && \
+    rm -f ~/Ascend-cann-communitysdk.run
+
+# Note: Set environment variables for PyPTO (see cmake/config.cmake)
+RUN \
+    ASCEND_3RD_LIB_PATH="/usr/local/Ascend/community-sdk/latest/opensdk/opensdk/" && \
+    echo "source ${ASCEND_3RD_LIB_PATH}" >> /etc/profile && \
+    echo "source ${ASCEND_3RD_LIB_PATH}" >> ~/.bashrc
+
 
 # download torch and torch_npu installers
 # should match CANN version: https://gitee.com/ascend/pytorch#ascend-auxiliary-software
