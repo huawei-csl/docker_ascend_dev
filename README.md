@@ -21,7 +21,7 @@ Then build image:
 
 ```bash
 # under top dir
-sudo docker build . -t torch_npu_cann:8.3.RC1.alpha002 \
+docker build . -t torch_npu_cann:8.3.RC1.alpha002 \
      -f dockerfiles.x86/dockerfile.torch_npu_cann
 ```
 
@@ -40,7 +40,7 @@ sudo docker run --rm -it --ipc=host --privileged \
     -v /etc/ascend_install.info:/etc/ascend_install.info:ro \
     -v $HOME:/mounted_home \
     -w /mounted_home \
-    torch_npu_cann:8.2.RC2 \
+    torch_npu_cann:8.3.RC1.alpha002 \
     /bin/bash
 
 # inside container
